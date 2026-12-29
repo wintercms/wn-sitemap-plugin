@@ -32,6 +32,8 @@ Once this plugin is installed and the sitemap has been configured. The sitemap c
 
 The sitemap is managed by selecting Sitemap from the Settings area of the back-end. There is a single sitemap definition for each theme and it will be created automatically.
 
+A child theme whose own definition has no items uses the sitemap definition of the `parent` specified in its `theme.yaml`. Changes to the parent definition apply automatically. The editor still shows the child theme's own, empty definition; adding items there replaces the inherited sitemap. To inherit again, delete that definition with the trash button in the editor.
+
 A sitemap definition can contain multiple items and each item has a number of properties. There are common properties for all item types, and some properties depend on the item type. The common item properties are **Priority** and **Change frequency**. The Priority defines the priority of this item relative to other items in the sitemap. The Change frequency defines how frequently the page is likely to change.
 
 #### Standard item types
