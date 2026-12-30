@@ -3,20 +3,23 @@
 use Cms\Classes\Theme;
 use Cms\Classes\Controller;
 use Winter\Sitemap\Models\Definition;
-use Illuminate\Database\Eloquent\ModelNotFoundException as ModelNotFound;
 
 Route::get('sitemap.xml', function ()
 {
-    $themeActive = Theme::getActiveTheme()->getDirName();
+    $theme = Theme::getActiveTheme();
+    $definition = Definition::where('theme', $theme->getDirName())->first();
 
-    try {
-        $definition = Definition::where('theme', $themeActive)->firstOrFail();
-    } catch (ModelNotFound $e) {
+    // Opening the editor creates an empty definition, which must not hide the parent's sitemap
+    if (!$definition?->items && ($parent = $theme->getConfigValue('parent'))) {
+        $definition = Definition::where('theme', $parent)->first() ?? $definition;
+    }
+
+    if (!$definition) {
         Log::info(trans('winter.sitemap::lang.definition.not_found'));
         return App::make(Controller::class)->setStatusCode(404)->run('/404');
     }
 
-    return Response::make($definition->generateSitemap())
+    return Response::make($definition->generateSitemap($theme))
         ->header('Content-Type', 'application/xml');
 });
 

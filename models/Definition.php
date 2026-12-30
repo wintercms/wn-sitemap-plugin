@@ -80,14 +80,14 @@ class Definition extends Model
     /**
      * Generate the sitemap's XML from the definition data
      */
-    public function generateSitemap(): string
+    public function generateSitemap(?Theme $theme = null): string
     {
         if (!$this->items) {
             return '';
         }
 
         $currentUrl = Request::path();
-        $theme = Theme::load($this->theme);
+        $theme ??= Theme::load($this->theme);
 
         /*
          * Cycle each page and add its URL
